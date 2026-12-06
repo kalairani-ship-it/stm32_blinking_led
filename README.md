@@ -30,23 +30,23 @@ To interface a digital sensor with an STM32 microcontroller and automatically co
 
 
 ## Program
-while (1)
-{
-    // Read the sensor output
-    if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_SET)
+    while (1)
     {
-        // Turn ON the LED
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, GPIO_PIN_SET);
-    }
-    else
-    {
-        // Turn OFF the LED
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, GPIO_PIN_RESET);
-    }
+    for(uint8_t i = 0; i < 10; i++)
+	      {
+	          DisplayDigit(digitCode[i]);
+
+	          HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);
+
+	          HAL_Delay(500);
+	  }
+	  }
 
     HAL_Delay(100);
-}
+    }
 
+## Output
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/5298c678-4cf6-42f0-b951-5192c45d0e71" />
 
 
 ## Result
